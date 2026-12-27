@@ -24,6 +24,19 @@ clang++ -std=c++17 -O2 gridlock.cpp -o gridlock \
 
 The game uses macOS frameworks and needs no extra assets or libraries.
 
+## Run it on Windows
+
+Install [MSYS2](https://www.msys2.org/) and its MinGW-w64 g++ (`pacman -S mingw-w64-x86_64-gcc`), then in a MinGW-w64 shell in the folder containing `gridlock.cpp` run
+
+```sh
+g++ -std=gnu++17 -O2 gridlock.cpp -o gridlock.exe \
+  -lopengl32 -lgdi32 -luser32 -ldwrite -ld2d1 -lxaudio2_8 \
+  -lole32 -ladvapi32 -luuid -static -static-libgcc -static-libstdc++
+./gridlock.exe
+```
+
+The same file builds on both platforms: on Windows the window and input go through Win32 and WGL, lettering is drawn with the closest installed system fonts through DirectWrite, and sound plays through XAudio2. **F11** or **Alt+Enter** toggles full screen; the macOS **Cmd+F** shortcut is the only control that differs.
+
 ## First ride
 
 Press **G** to grab your skateboard, **W** to push and **Space** to ollie. Land a trick or wreck a car, then hit **Z** to watch the replay.
@@ -42,4 +55,4 @@ Press **G** to grab your skateboard, **W** to push and **Space** to ollie. Land 
 | Tab | Show all controls |
 | Esc | Pause |
 
-Progress is saved in `~/Library/Application Support/GRIDLOCK 02/save.txt`.
+Progress is saved in `~/Library/Application Support/GRIDLOCK 02/save.txt` on macOS and `%APPDATA%\GRIDLOCK 02\save.txt` on Windows.
